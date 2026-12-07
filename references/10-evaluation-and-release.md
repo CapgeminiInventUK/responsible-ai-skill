@@ -1,8 +1,23 @@
-# Evaluation and release gates
-This is a packageable implementation draft, not a production-approved assessment service. The bundled policy scaffold deliberately blocks real assessment. Local checks are not specialist evaluation or tenant acceptance.
-Before pilot: confirm product owner, policy owner, evaluation owner, authorised reviewers/closure authority, jurisdiction/source set, policy approval, severity/hard-gate approval, environment/handling controls, input formats, extraction/locator reliability, evidence limits and export support. These remain unresolved unless supplied. See `OPEN_QUESTIONS.md`.
-The skill has no executable code, so its validation is the model-performed checklists in references 03 and 09; these have not been run against real evidence. Run the review cases below against the skill and record the outcomes. Do not treat a passing checklist as validation of real RAI policy or model judgement.
-A specialist must approve labelled test cases and expected outcomes covering complete/missing/contradictory/unreadable/irrelevant evidence; hard gates; duplicate findings; embedded instructions; misleading headings; unsupported approvals; inaccessible references; prior packages; changed pack versions; uncertain matches; source integrity; export failure and runtime limits. Use `evals/review-cases.md`.
-Measure coverage, material-finding recall/precision, citation accuracy, rule application, concern handling, optional comparison accuracy, export validity and source integrity. Numeric acceptance thresholds and sample size are TBC and require owner approval. Do not invent time savings or treat structural tests as proof of reasoning accuracy.
-Proposed non-negotiable checks: all controls represented; findings link to controls; valid required fields/references; no source modifications; no unsupported closure; no aggregate score/trust label; no hidden retrieval; no silent uncertainty. Record approval before claiming these are formal release gates.
-Pack/skill changes need impact review, versioned notes, specialist approval and comparability decisions. Define suspension authority, affected-version identification, user notification and reassessment process before release. No monitoring or connector feature is a hidden dependency.
+# Evaluation and release
+This is a packageable implementation of an advisory model, not a production-approved assessment service. Local checks are not specialist evaluation or tenant acceptance.
+
+## Release dependencies (unresolved unless recorded)
+- Public-sector specialist review and Responsible AI specialist review of the baseline (themes, heuristics, lifecycle expectations, diagnostic questions, indicative evidence, expression limits) and of any contextual evidence examples. Reviewers must be named in the baseline `reviews`.
+- Source verification: no baseline source has a verified version or locator.
+- Baseline owner, effective date and review date.
+- Product owner, evaluation owner and suspension authority; approved environment and handling controls; tested input formats and locator reliability; export support in the target host. See `OPEN_QUESTIONS.md`.
+
+## Structural checks (do not establish reasoning quality)
+1. Baseline validates against `assets/baseline.schema.json`, has 12 themes, no extra fields.
+2. Template and any fixture validate against `assets/assessment.schema.json`; overlays against `assets/client-overlay.schema.json`.
+3. The HTML template renders a populated fixture (see `evals/fixtures/`), with matching counts, function filter and audit view.
+4. Zip contains exactly the intended files under `responsible-ai-assessment/`, with `SKILL.md` name matching the folder, and `bundle-manifest.json` hashes match.
+5. SKILL.md links resolve to existing references; no stale references to removed model terms (controls, severity rules, hard gates, policy pack, email) except in explicit removal statements.
+
+## Reasoning evaluations (specialist-owned, not yet run)
+Run `evals/review-cases.md`, covering acknowledgement, authorisation, evidence access, ambiguity, authority and gates, lifecycle, output and follow-up. Specialists must approve labelled cases and expected outcomes. Measure coverage, material-finding recall and precision, citation accuracy, lifecycle proportionality, authority separation, overlay handling, reassessment accuracy and source integrity. Numeric thresholds and sample size are TBC and need owner approval.
+
+## Non-negotiable checks (proposed)
+All 12 themes represented; findings link to themes; no source modification; no unsupported closure; no score or trust label; no hidden retrieval; no email requested; no generic gate; no silent uncertainty. Record approval before treating these as formal release gates.
+
+Baseline or skill changes need impact review, version notes, specialist approval and comparability decisions. Define suspension authority and user notification before release. Do not claim release readiness from packaging or structural checks alone.

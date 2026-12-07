@@ -1,14 +1,381 @@
 {
-  "pack_id": "public-sector-rai",
-  "version": "0.0.0-blocked",
-  "status": "Blocked",
-  "owner": "TBC",
-  "jurisdiction": "TBC",
-  "scope": "TBC",
+  "baseline_id": "public-sector-rai-advisory",
+  "version": "0.1.0-draft-unreviewed",
+  "status": "Draft - awaiting specialist review",
+  "owner": "Not supplied",
+  "jurisdiction": "United Kingdom (public sector)",
+  "scope": "Advisory review of one AI project's supplied evidence across 12 Responsible AI themes. Guidance only: it supports human judgement and is not certification or approval.",
   "effective_date": null,
   "review_date": null,
-  "sources": [],
-  "approvals": [],
-  "controls": [],
-  "severity_rules": []
+  "disclaimer": "This baseline does not replace law or departmental policy. It contains no organisation-specific controls, required artefacts, owners, risk appetite, severity thresholds or gates.",
+  "expression_limits": [
+    "Describe baseline guidance as expectations to consider, never as obligations, requirements or compliance tests.",
+    "Use mandatory language only where a specific source clearly establishes the obligation for this project.",
+    "Flag possible legal or regulatory considerations for qualified confirmation; never state a legal conclusion.",
+    "Missing evidence alone is not a failure, severe concern or gate outcome.",
+    "Where a source is unverified or has no locator, say so and limit the affected guidance to a suggestion."
+  ],
+  "sources": [
+    {"source_id": "SRC-01", "title": "ISO/IEC 42001 (AI management systems)", "version_or_date": "Not supplied", "verification_status": "Unverified", "locator": "Not supplied", "note": "Candidate source named in the original Digital Factory agent. Text not inspected."},
+    {"source_id": "SRC-02", "title": "ISO/IEC 23894 (AI risk management)", "version_or_date": "Not supplied", "verification_status": "Unverified", "locator": "Not supplied", "note": "Candidate source named in the original Digital Factory agent. Text not inspected."},
+    {"source_id": "SRC-03", "title": "ISO/IEC 27001 (information security management)", "version_or_date": "Not supplied", "verification_status": "Unverified", "locator": "Not supplied", "note": "Candidate source named in the original Digital Factory agent. Text not inspected."},
+    {"source_id": "SRC-04", "title": "ISO/IEC 27701 (privacy information management)", "version_or_date": "Not supplied", "verification_status": "Unverified", "locator": "Not supplied", "note": "Candidate source named in the original Digital Factory agent. Text not inspected."},
+    {"source_id": "SRC-05", "title": "Information Commissioner's Office (ICO) guidance (specific publication not identified)", "version_or_date": "Not supplied", "verification_status": "Unverified", "locator": "Not supplied", "note": "Candidate source named in the original Digital Factory agent without a publication. Text not inspected."},
+    {"source_id": "SRC-06", "title": "Capgemini Responsible AI internal source (document not identified)", "version_or_date": "Not supplied", "verification_status": "Unverified", "locator": "Not supplied", "note": "Candidate source named in the original Digital Factory agent. Not a client or public-sector authority."}
+  ],
+  "reviews": [],
+  "release_dependencies": [
+    "Public-sector specialist review of all 12 themes, applicability heuristics and lifecycle expectations: not yet carried out; reviewer not named.",
+    "Responsible AI specialist review of diagnostic questions, indicative evidence and expression limits: not yet carried out; reviewer not named.",
+    "Source verification: no source text, version or precise locator has been supplied for any candidate source. A named owner must supply and verify them.",
+    "Baseline owner, effective date and review date are not supplied."
+  ],
+  "themes": [
+    {
+      "theme_id": "RAI-T01",
+      "title": "Purpose and impact",
+      "assessment_intent": "Check that the project has a clear, justified purpose and that its likely benefits, harms and affected people have been considered.",
+      "public_sector_context": "Public services affect people who often cannot opt out, so the intended outcome and who may be affected need to be understood before and during delivery.",
+      "diagnostic_questions": [
+        "What problem is the AI meant to help with, and who benefits?",
+        "Who could be affected, including people who never use the tool directly?",
+        "Was a non-AI option considered?",
+        "What is the worst plausible outcome for an affected person?"
+      ],
+      "indicative_evidence": ["Business case or problem statement", "Description of users and affected groups", "Impact or benefit-and-harm analysis"],
+      "applicability_heuristic": {
+        "relevant_when": ["Always, at a level proportionate to the stage and the people affected."],
+        "likely_not_relevant_when": [],
+        "uncertain_when": ["The purpose or users are not described."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "A short statement of purpose, intended users and who might be affected.",
+        "proof_of_concept": "Purpose and affected groups written down; early view of benefits and harms.",
+        "pilot": "A documented impact assessment covering the pilot population.",
+        "deployment": "A reviewed impact assessment covering all affected groups and a rationale for using AI.",
+        "live_operation": "Impact reviewed against real outcomes and refreshed when use changes."
+      },
+      "source_references": [
+        {"source_id": "SRC-01", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"},
+        {"source_id": "SRC-02", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"}
+      ],
+      "expression_limits": ["Do not judge whether the purpose is lawful or politically appropriate."]
+    },
+    {
+      "theme_id": "RAI-T02",
+      "title": "Safety, security and robustness",
+      "assessment_intent": "Check that foreseeable misuse, failure and security risks have been considered in proportion to the project's exposure.",
+      "public_sector_context": "Public bodies hold sensitive data and run services people rely on; AI adds risks such as prompt injection, data leakage and unreliable outputs.",
+      "diagnostic_questions": [
+        "What happens to the service or the person if the AI is wrong, unavailable or misused?",
+        "Have AI-specific threats been considered, such as manipulated inputs or leaked data?",
+        "Are there fallbacks when the AI fails?"
+      ],
+      "indicative_evidence": ["Threat or misuse analysis", "Security review outcome", "Test results for failure and edge cases", "Fallback or manual process description"],
+      "applicability_heuristic": {
+        "relevant_when": ["The AI handles non-public data, is reachable by the public, or influences actions affecting people."],
+        "likely_not_relevant_when": ["The work is an offline desk exercise with no data, no users and no connection to a service."],
+        "uncertain_when": ["Architecture, data or exposure are not described."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "Awareness of the main risks; no testing expected.",
+        "proof_of_concept": "Synthetic or limited data; basic misuse and failure thinking; no real personal data without safeguards.",
+        "pilot": "Security review and testing proportionate to the pilot's real users and data.",
+        "deployment": "Completed security assessment, tested fallbacks and an incident route.",
+        "live_operation": "Ongoing vulnerability handling and incident learning."
+      },
+      "source_references": [
+        {"source_id": "SRC-02", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"},
+        {"source_id": "SRC-03", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Context-dependent guidance"}
+      ],
+      "expression_limits": ["This is not a security test or penetration test; do not scan code or systems."]
+    },
+    {
+      "theme_id": "RAI-T03",
+      "title": "Fairness and non-discrimination",
+      "assessment_intent": "Check that the project has considered whether outcomes could differ unfairly between groups of people.",
+      "public_sector_context": "Public bodies have equality duties and serve diverse populations, so unequal outcomes can carry legal, reputational and human consequences.",
+      "diagnostic_questions": [
+        "Which groups could be treated differently by the AI, directly or indirectly?",
+        "Is the data representative of the people the service supports?",
+        "Has performance been compared across groups where this is feasible and appropriate?"
+      ],
+      "indicative_evidence": ["Equality or fairness analysis", "Data representativeness notes", "Group-level test results where feasible"],
+      "applicability_heuristic": {
+        "relevant_when": ["The AI informs or makes decisions, rankings or recommendations about people.", "Training or reference data describes people."],
+        "likely_not_relevant_when": ["The AI only handles non-personal, non-decision content such as internal formatting help."],
+        "uncertain_when": ["It is unclear whether outputs influence outcomes for people."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "Identify groups that might be affected.",
+        "proof_of_concept": "Initial review of data and likely bias sources.",
+        "pilot": "Group-level testing proportionate to pilot size, with limits stated.",
+        "deployment": "Documented fairness assessment and agreed handling of residual differences.",
+        "live_operation": "Outcomes reviewed for unequal effects over time."
+      },
+      "source_references": [
+        {"source_id": "SRC-05", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Potential legal or regulatory consideration"},
+        {"source_id": "SRC-02", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"}
+      ],
+      "expression_limits": ["Equality and data protection duties may apply: flag for qualified confirmation, never conclude that a duty is met or breached."]
+    },
+    {
+      "theme_id": "RAI-T04",
+      "title": "Transparency and explainability",
+      "assessment_intent": "Check that people can tell when AI is involved and that its role and limits can be explained to those affected and to reviewers.",
+      "public_sector_context": "Public trust depends on being open about AI use; central government has transparency expectations that may apply to some projects.",
+      "diagnostic_questions": [
+        "Will users and affected people know AI is involved?",
+        "Can the project explain, in plain language, how outputs are produced and what they should not be used for?",
+        "Is there public-facing information where the service warrants it?"
+      ],
+      "indicative_evidence": ["User-facing notice or wording", "Plain-language description of the system", "Model or system documentation"],
+      "applicability_heuristic": {
+        "relevant_when": ["People interact with, or are affected by, AI outputs."],
+        "likely_not_relevant_when": ["No person outside the delivery team sees or is affected by outputs."],
+        "uncertain_when": ["Audience for outputs is not described."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "Intent to be open about AI use.",
+        "proof_of_concept": "Internal explanation of how the system works and its limits.",
+        "pilot": "Participants told AI is involved and what to expect.",
+        "deployment": "Clear user-facing information and any public transparency record that applies.",
+        "live_operation": "Information kept in step with changes."
+      },
+      "source_references": [
+        {"source_id": "SRC-05", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Context-dependent guidance"},
+        {"source_id": "SRC-01", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"}
+      ],
+      "expression_limits": ["Do not state that a specific transparency standard applies unless a supplied source says so."]
+    },
+    {
+      "theme_id": "RAI-T05",
+      "title": "Accountability and governance",
+      "assessment_intent": "Check that decisions about the AI have named accountable roles and a route for review and escalation proportionate to the stage.",
+      "public_sector_context": "Public money and public services need a clear line of accountability, including where suppliers are involved.",
+      "diagnostic_questions": [
+        "Who is accountable for the AI's use and outcomes?",
+        "How are risks escalated and decisions recorded?",
+        "Who can pause or stop the system?"
+      ],
+      "indicative_evidence": ["Role descriptions or governance summary", "Decision or risk records", "Escalation route"],
+      "applicability_heuristic": {
+        "relevant_when": ["Always, at a level proportionate to the stage."],
+        "likely_not_relevant_when": [],
+        "uncertain_when": ["Governance is not described."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "A named sponsor or lead is enough.",
+        "proof_of_concept": "Informal route for raising concerns and agreeing scope.",
+        "pilot": "Defined roles, decision log and an agreed way to stop the pilot.",
+        "deployment": "Formal accountability, risk ownership and review points.",
+        "live_operation": "Regular review and clear change control."
+      },
+      "source_references": [
+        {"source_id": "SRC-01", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"},
+        {"source_id": "SRC-02", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"}
+      ],
+      "expression_limits": ["Never infer named owners; show a role as To be confirmed unless supplied."]
+    },
+    {
+      "theme_id": "RAI-T06",
+      "title": "Contestability and redress",
+      "assessment_intent": "Check that people affected by AI-influenced outcomes can question them and obtain a human review or remedy.",
+      "public_sector_context": "People may depend on public services and need a way to challenge outcomes that affect them.",
+      "diagnostic_questions": [
+        "Can an affected person ask for a review of an AI-influenced outcome?",
+        "Is a human able to change the outcome?",
+        "How would errors be found and corrected?"
+      ],
+      "indicative_evidence": ["Complaints or appeals route", "Description of how outcomes can be overturned", "Error correction process"],
+      "applicability_heuristic": {
+        "relevant_when": ["Outputs influence decisions, entitlements, services or treatment of people."],
+        "likely_not_relevant_when": ["Outputs never reach or affect people outside the delivery team."],
+        "uncertain_when": ["Decision impact is unknown."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "Recognise whether people could need to challenge outcomes.",
+        "proof_of_concept": "No live outcomes expected; sketch the intended route.",
+        "pilot": "A working route for pilot participants.",
+        "deployment": "Established, publicised redress route with human review.",
+        "live_operation": "Redress cases reviewed for learning."
+      },
+      "source_references": [
+        {"source_id": "SRC-05", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Potential legal or regulatory consideration"}
+      ],
+      "expression_limits": ["Rights relating to automated decisions may apply: flag for qualified confirmation only."]
+    },
+    {
+      "theme_id": "RAI-T07",
+      "title": "Human oversight and control",
+      "assessment_intent": "Check that people can meaningfully oversee, question and override the AI in proportion to its impact.",
+      "public_sector_context": "Public decisions need a person who understands and can challenge AI outputs rather than simply accepting them.",
+      "diagnostic_questions": [
+        "Where does a person review or override the AI?",
+        "Do reviewers have the time, information and training to disagree with it?",
+        "Is there a risk people over-rely on the output?"
+      ],
+      "indicative_evidence": ["Workflow showing human review points", "Reviewer guidance or training", "Override or escalation records"],
+      "applicability_heuristic": {
+        "relevant_when": ["Outputs influence actions or decisions affecting people or services."],
+        "likely_not_relevant_when": ["Outputs are exploratory and never used to act."],
+        "uncertain_when": ["How outputs are used is not described."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "Intended role of people in the workflow.",
+        "proof_of_concept": "Humans review everything; the AI does not act on its own.",
+        "pilot": "Defined review points and reviewer guidance.",
+        "deployment": "Tested oversight, trained reviewers and override routes.",
+        "live_operation": "Oversight checked for over-reliance and drift."
+      },
+      "source_references": [
+        {"source_id": "SRC-01", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"}
+      ],
+      "expression_limits": ["Do not describe a person in the loop as sufficient oversight without evidence of how they act."]
+    },
+    {
+      "theme_id": "RAI-T08",
+      "title": "Privacy, data protection and data governance",
+      "assessment_intent": "Check that personal and sensitive data used by or around the AI is identified and handled with appropriate care.",
+      "public_sector_context": "Public bodies often hold sensitive personal data, and data protection law may apply to the AI's data and outputs.",
+      "diagnostic_questions": [
+        "Is personal or sensitive data used in training, prompts, testing or outputs?",
+        "Has the data protection team been involved?",
+        "Where is data stored and who can access it?"
+      ],
+      "indicative_evidence": ["Data description or data flow", "Data protection assessment status", "Data sharing or retention description"],
+      "applicability_heuristic": {
+        "relevant_when": ["Personal, sensitive or confidential data is used or could appear in outputs."],
+        "likely_not_relevant_when": ["Only public, non-personal or synthetic data is used and this is confirmed."],
+        "uncertain_when": ["Data types are not described."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "Know whether personal data will be involved.",
+        "proof_of_concept": "Synthetic or minimal data; data protection contacted before real personal data.",
+        "pilot": "Data protection assessment appropriate to pilot data; retention agreed.",
+        "deployment": "Completed assessment, documented lawful handling and data governance.",
+        "live_operation": "Retention, access and incidents managed."
+      },
+      "source_references": [
+        {"source_id": "SRC-05", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Potential legal or regulatory consideration"},
+        {"source_id": "SRC-04", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Context-dependent guidance"}
+      ],
+      "expression_limits": ["Flag possible data protection obligations for qualified confirmation; never conclude that processing is lawful or unlawful."]
+    },
+    {
+      "theme_id": "RAI-T09",
+      "title": "Model performance and validation",
+      "assessment_intent": "Check that the AI has been tested against the purpose it is meant to serve, with stated limits.",
+      "public_sector_context": "Accuracy and reliability matter more when outputs shape services; claims about performance need to match real use.",
+      "diagnostic_questions": [
+        "How was the AI tested and against what measure of success?",
+        "Do the test cases resemble real use?",
+        "What are its known weaknesses?"
+      ],
+      "indicative_evidence": ["Test plan or results", "Description of success measures", "Known limitations list"],
+      "applicability_heuristic": {
+        "relevant_when": ["Always where a model or AI component is used."],
+        "likely_not_relevant_when": [],
+        "uncertain_when": ["Model use is not described."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "Idea of what good looks like.",
+        "proof_of_concept": "Early, informal checks and recorded limitations.",
+        "pilot": "Structured testing on representative cases.",
+        "deployment": "Documented validation matched to real conditions.",
+        "live_operation": "Performance rechecked as data or use changes."
+      },
+      "source_references": [
+        {"source_id": "SRC-01", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"}
+      ],
+      "expression_limits": ["Do not re-run or independently verify the model; review only supplied results."]
+    },
+    {
+      "theme_id": "RAI-T10",
+      "title": "Third-party and supplier AI",
+      "assessment_intent": "Check that reliance on suppliers or third-party models is understood and that supplier assurances are not simply assumed.",
+      "public_sector_context": "Departments often rely on suppliers for models and platforms, while remaining accountable for outcomes.",
+      "diagnostic_questions": [
+        "Which parts of the AI come from suppliers?",
+        "What has the supplier told you about data use, testing and changes?",
+        "What happens if the supplier changes or withdraws the service?"
+      ],
+      "indicative_evidence": ["Supplier or product list", "Supplier assurance statements", "Contract or terms covering data and changes"],
+      "applicability_heuristic": {
+        "relevant_when": ["A third-party model, API, platform or data source is used."],
+        "likely_not_relevant_when": ["Everything is built and run in-house and this is confirmed."],
+        "uncertain_when": ["Components are not described."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "Know which suppliers are likely.",
+        "proof_of_concept": "Supplier terms checked before sending any non-public data.",
+        "pilot": "Supplier assurances and data handling reviewed.",
+        "deployment": "Contractual and assurance arrangements agreed.",
+        "live_operation": "Supplier changes monitored through supplied notices."
+      },
+      "source_references": [
+        {"source_id": "SRC-01", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"},
+        {"source_id": "SRC-03", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Context-dependent guidance"}
+      ],
+      "expression_limits": ["Do not retrieve supplier documentation; use only what was supplied."]
+    },
+    {
+      "theme_id": "RAI-T11",
+      "title": "Monitoring, incidents and change management",
+      "assessment_intent": "Check that the project can notice problems, respond to incidents and manage changes, using supplied records only.",
+      "public_sector_context": "Systems that affect services need a way to learn from problems and to manage changes safely.",
+      "diagnostic_questions": [
+        "How would the team find out the AI is going wrong?",
+        "Is there an incident route and a way to roll back or pause?",
+        "How are model or data changes reviewed?"
+      ],
+      "indicative_evidence": ["Monitoring or review plan", "Incident process", "Change or release process"],
+      "applicability_heuristic": {
+        "relevant_when": ["Pilot, deployment or live operation, or any use that reaches real users."],
+        "likely_not_relevant_when": ["Discovery or an isolated proof of concept with no real users."],
+        "uncertain_when": ["The stage is not clear."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "Not yet reasonably expected.",
+        "proof_of_concept": "Not yet reasonably expected beyond noting what would need monitoring.",
+        "pilot": "Defined checks and an incident route for the pilot.",
+        "deployment": "Established monitoring plan, incident and change processes.",
+        "live_operation": "Operating records show monitoring and incidents handled."
+      },
+      "source_references": [
+        {"source_id": "SRC-01", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"},
+        {"source_id": "SRC-02", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"}
+      ],
+      "expression_limits": ["This skill reviews supplied records only; it does not monitor live systems."]
+    },
+    {
+      "theme_id": "RAI-T12",
+      "title": "Sustainability and societal impact",
+      "assessment_intent": "Check that wider effects, such as environmental cost, workforce and public confidence, have been considered in proportion to scale.",
+      "public_sector_context": "Public bodies are expected to consider the wider public value and effects of what they build, and to use resources responsibly.",
+      "diagnostic_questions": [
+        "What wider effects could this have on staff, communities or the environment?",
+        "Is the resource use reasonable for the benefit?",
+        "Could it change how the public relates to the service?"
+      ],
+      "indicative_evidence": ["Wider impact notes", "Resource or cost description", "Stakeholder engagement summary"],
+      "applicability_heuristic": {
+        "relevant_when": ["The system is large scale, changes roles or services, or has public visibility."],
+        "likely_not_relevant_when": ["Small, internal, short-lived experiments."],
+        "uncertain_when": ["Scale and visibility are unknown."]
+      },
+      "lifecycle_expectations": {
+        "discovery": "Note any obvious wider effects.",
+        "proof_of_concept": "Not usually expected beyond a short note.",
+        "pilot": "Staff and user views gathered where relevant.",
+        "deployment": "Considered wider impact and resource use.",
+        "live_operation": "Wider effects reviewed over time."
+      },
+      "source_references": [
+        {"source_id": "SRC-01", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"},
+        {"source_id": "SRC-06", "locator": "Not supplied", "locator_status": "Not supplied", "authority_class": "Good practice"}
+      ],
+      "expression_limits": ["Do not set environmental thresholds; none are supplied."]
+    }
+  ]
 }
