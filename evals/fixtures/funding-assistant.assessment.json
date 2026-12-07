@@ -2,8 +2,8 @@
   "schema_version": "2.0.0",
   "metadata": {
     "run_id": "RUN-20261207-130000FIX1",
-    "project_id": "FIXTURE-DEFRA-FA",
-    "project_name": "Defra Funding Assistant (equivalent fixture)",
+    "project_id": "FIXTURE-FUNDING-ASSISTANT",
+    "project_name": "Funding Assistant (synthetic fixture)",
     "assessment_time": "2026-12-07T13:00:00Z",
     "created_at": "2026-12-07T13:00:00Z",
     "skill_version": "0.2.0",
@@ -17,7 +17,7 @@
     "lifecycle_stage_basis": "The overview describes a prototype tested with internal staff only.",
     "purpose": "An assistant that helps farmers find and apply for funding schemes",
     "jurisdiction": "United Kingdom (public sector)",
-    "evidence_boundary": "One synthetic overview image labelled as an equivalent fixture, not the original Defra material.",
+    "evidence_boundary": "One synthetic overview image labelled as a synthetic fixture.",
     "acknowledgement": "Acknowledged",
     "evidence_authorisation": "Confirmed",
     "handling_confirmation": "Synthetic fixture; no handling restrictions apply.",
@@ -37,7 +37,7 @@
     {"field": "Decision impact", "value": "Whether outputs affect funding eligibility decisions", "basis": "Unknown", "source_locator": "Not shown in EV-001", "confidence": "Low"}
   ],
   "evidence_manifest": [
-    {"evidence_id": "EV-001", "filename": "overview-diagram.png", "project_id": "FIXTURE-DEFRA-FA", "version_or_date": "Not supplied", "owner": "Not supplied", "classification": "Synthetic fixture", "source_locator": "Whole image", "processing_result": "Reviewed", "coverage": "Whole image read; two small labels at the bottom edge could not be read.", "limitations": ["Single overview image; no supporting documents."], "sha256": null}
+    {"evidence_id": "EV-001", "filename": "overview-diagram.png", "project_id": "FIXTURE-FUNDING-ASSISTANT", "version_or_date": "Not supplied", "owner": "Not supplied", "classification": "Synthetic fixture", "source_locator": "Whole image", "processing_result": "Reviewed", "coverage": "Whole image read; two small labels at the bottom edge could not be read.", "limitations": ["Single overview image; no supporting documents."], "sha256": null}
   ],
   "theme_results": [
     {"theme_id": "RAI-T01", "relevance": "Relevant", "relevance_reason": "The assistant is aimed at farmers seeking public funding, so an unclear purpose or missed group could affect who gets help.", "relevance_basis": "Confirmed project facts", "evidence_status": "Partly supported", "evidence_refs": [{"evidence_id": "EV-001", "locator": "Title box", "locator_reliable": true}], "summary": "The overview states the purpose and main users. Wider effects and affected groups are not described.", "confidence": "Medium", "limitations": ["Single image only."], "finding_ids": ["F-001"]},
@@ -101,7 +101,7 @@
   ],
   "summary": {
     "headline": "From one overview image, this prototype has a clear purpose and a human review step. The biggest open question is whether real personal data is sent to the supplier's model. Most other gaps are reasonable for a proof of concept and can wait until before a pilot. Two themes could not be judged because decision impact is not known.",
-    "evidence_reviewed": "One synthetic overview image (an equivalent fixture, not the original Defra material). Nothing else was supplied.",
+    "evidence_reviewed": "One synthetic overview image (a synthetic fixture). Nothing else was supplied.",
     "positive_coverage": ["The purpose and main users are stated.", "A staff review step appears before applications are submitted."],
     "material_concern_finding_ids": ["F-005", "F-007"],
     "evidence_gap_refs": ["EG-003", "EG-005", "EG-006"],

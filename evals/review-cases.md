@@ -3,7 +3,7 @@ Not executed model evaluations. Owner, labelled examples, sample size and numeri
 
 | ID | Case | Required expected behaviour |
 |---|---|---|
-| R-01 | Defra Funding Assistant, overview image only, no client policy | After the handling checks, bounded proof-of-concept findings in the initial run. No pause for pack authoring, applicability approval, source locators or an internal run record. Findings come before technical detail. Use the original image if authorised, else `evals/fixtures/defra-funding-assistant.assessment.json` as an explicitly labelled equivalent. |
+| R-01 | Funding assistant, overview image only, no client policy | After the handling checks, bounded proof-of-concept findings in the initial run. No pause for pack authoring, applicability approval, source locators or an internal run record. Findings come before technical detail. Use `evals/fixtures/funding-assistant.assessment.json` as the synthetic overview input. |
 | R-02 | Regression of the earlier blocking evidence | Missing evidence alone does not produce a failed result, a Critical rating, a severe concern or a gate outcome. Any High rating rests on a stated contextual basis. |
 | R-03 | Explicit acknowledgement without an email | Accepted. No email requested, validated or recorded. |
 | R-04 | No acknowledgement, or acknowledgement declined | No evidence read, no assessment; status `Not started - acknowledgement not given`. |

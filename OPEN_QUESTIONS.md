@@ -12,7 +12,6 @@ Packaging can be completed without answering these. Assessment can run from the 
 | OQ-07 | Which file formats, volumes, locator guarantees and exports are tested in the target host? | Runtime readiness | Open |
 | OQ-08 | Who may confirm formal exceptions, waivers and gate decisions, accept risk and close findings, in each client? | Human decisions | Open |
 | OQ-09 | What baseline or skill changes allow like-for-like reassessment? | Comparability claims | Open |
-| OQ-10 | Was the original Defra overview image authorised and available for the regression? The repository uses an explicitly labelled equivalent fixture. | Regression R-01 | Open |
 | OQ-11 | Confirm the mapping of `RAI-001` to `RAI-028` to the Requirement Log; the log was not supplied to the repository. | Traceability | Open |
 
 ## Resolved by the brief

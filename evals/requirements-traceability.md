@@ -1,7 +1,7 @@
 # Requirements traceability
 Source: the update brief (`rai-skill-update-requirements-v2`), which maps requirement IDs `RAI-001` to `RAI-028` to its numbered sections. The Requirement Log spreadsheet itself was not supplied to this repository, so each ID is mapped by the brief's section and should be confirmed against the Log. Legacy Feedback Board IDs are not used.
 
-Test key: **S** = structural check run on this change (schema validation, reference integrity, rendering of `evals/fixtures/defra-funding-assistant.assessment.json` in a browser DOM). **S\*** = ad hoc render check on a modified copy of that fixture, run during this change and not stored as a fixture in the repo (overlay with an incomplete gate, targeted reassessment, null baseline). **R** = reasoning case in `evals/review-cases.md`, not yet executed by a specialist or against a live model.
+Test key: **S** = structural check run on this change (schema validation, reference integrity, rendering of `evals/fixtures/funding-assistant.assessment.json` in a browser DOM). **S\*** = ad hoc render check on a modified copy of that fixture, run during this change and not stored as a fixture in the repo (overlay with an incomplete gate, targeted reassessment, null baseline). **R** = reasoning case in `evals/review-cases.md`, not yet executed by a specialist or against a live model.
 
 | ID | Brief § (priority) | Change | Test |
 |---|---|---|---|
