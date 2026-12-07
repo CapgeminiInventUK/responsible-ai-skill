@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Optional client-framework overlay 1.0.0",
+  "description": "Normalised form of organisational policies, controls, risk appetite, thresholds and gates supplied by the user. It never alters the advisory baseline. Anything incomplete or conflicting is recorded as such, not resolved.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["overlay_version", "supplied_by_evidence_ids", "requirements", "risk_appetite", "thresholds", "gates", "conflicts"],
+  "$defs": {"str": {"type": "string", "minLength": 1}, "strs": {"type": "array", "items": {"type": "string", "minLength": 1}}},
+  "properties": {
+    "overlay_version": {"const": "1.0.0"},
+    "supplied_by_evidence_ids": {"$ref": "#/$defs/strs"},
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["requirement_id", "statement", "source", "source_locator", "scope", "applicability", "stated_owner", "mapped_theme_ids", "mapping_status", "assessed_outcome"],
+        "properties": {
+          "requirement_id": {"$ref": "#/$defs/str"},
+          "statement": {"$ref": "#/$defs/str"},
+          "source": {"$ref": "#/$defs/str"},
+          "source_locator": {"$ref": "#/$defs/str"},
+          "scope": {"$ref": "#/$defs/str"},
+          "applicability": {"enum": ["Applies", "Does not apply", "Unclear"]},
+          "stated_owner": {"type": "string", "description": "Only as written in the supplied material; empty if not stated."},
+          "mapped_theme_ids": {"$ref": "#/$defs/strs"},
+          "mapping_status": {"enum": ["Mapped", "Unresolved"]},
+          "assessed_outcome": {"enum": ["Evidence meets requirement", "Evidence does not meet requirement", "Not assessed"]}
+        }
+      }
+    },
+    "risk_appetite": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["statement", "source", "source_locator"], "properties": {"statement": {"$ref": "#/$defs/str"}, "source": {"$ref": "#/$defs/str"}, "source_locator": {"$ref": "#/$defs/str"}}}},
+    "thresholds": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["statement", "source", "source_locator", "complete"], "properties": {"statement": {"$ref": "#/$defs/str"}, "source": {"$ref": "#/$defs/str"}, "source_locator": {"$ref": "#/$defs/str"}, "complete": {"type": "boolean"}}}},
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["gate_id", "criteria", "decision_owner", "lifecycle_point", "source", "source_locator", "definition_complete"],
+        "properties": {
+          "gate_id": {"$ref": "#/$defs/str"},
+          "criteria": {"type": "string"},
+          "decision_owner": {"type": "string"},
+          "lifecycle_point": {"type": "string"},
+          "source": {"$ref": "#/$defs/str"},
+          "source_locator": {"$ref": "#/$defs/str"},
+          "definition_complete": {"type": "boolean", "description": "True only if criteria, decision owner and lifecycle point are all stated."}
+        }
+      }
+    },
+    "conflicts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["description", "requirement_ids"], "properties": {"description": {"$ref": "#/$defs/str"}, "requirement_ids": {"$ref": "#/$defs/strs"}}}}
+  }
+}

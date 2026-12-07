@@ -1,9 +1,13 @@
-# Open questions and blocked steps
-Draft record. No assessment or approval is implied.
-| Question ID | Step | Issue / required answer | Affected scope | Why material | Blocking? | Respondent | State | Supplied answer / decision reference |
+# Questions for the user
+Ask these in one batch. Do not ask about anything you can already work out from the evidence.
+
+For each question, say in plain English:
+- the question
+- why it matters and what part of the assessment it affects
+- whether the answer would stop work (blocking) or only limit one area (non-blocking), and why
+- whether "Not known yet" is a safe answer
+
+| ID | Question | Why it matters | Affects | Blocking? | Why (blocking or not) | "Not known yet" ok? | State | Answer |
 |---|---|---|---|---|---|---|---|---|
 
-## Questions for the user
-State the smallest focused set of questions needed to resume. Do not invent answers.
-## Processing status
-Record what was and was not performed. List dependent steps paused and any valid partial results. Never describe a blocked intake as a completed assessment.
+States: Open, Answered, Not known yet, Not available yet, Declined. Never ask a non-blocking question again once it has been answered, declined or left unanswered.

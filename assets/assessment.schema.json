@@ -1,884 +1,388 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Responsible AI advisory assessment 2.0.0",
   "type": "object",
-  "properties": {
-    "schema_version": {
-      "const": "1.0.0"
+  "additionalProperties": false,
+  "required": ["schema_version", "metadata", "project_context", "evidence_manifest", "theme_results", "findings", "evidence_gaps", "actions", "ethical_escalations", "overlay", "gate_evaluations", "decisions", "open_questions", "assumptions_and_gaps", "reassessment", "glossary", "limitations", "summary", "audit"],
+  "$defs": {
+    "str": {"type": "string", "minLength": 1},
+    "strs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "idOrNull": {"type": ["string", "null"]},
+    "evidenceStatus": {"enum": ["Supported", "Partly supported", "Evidence not provided", "Conflicting information", "Unable to assess"]},
+    "authorityClass": {"enum": ["Core consideration", "Good practice", "Context-dependent guidance", "Potential legal or regulatory consideration", "Sourced organisation requirement"]},
+    "stage": {"enum": ["Discovery", "Proof of concept", "Pilot", "Deployment", "Live operation", "Unknown"]},
+    "timing": {"enum": ["Recommended now", "Before pilot", "Before deployment", "During operation"]},
+    "func": {"enum": ["Product", "AI/Engineering", "Privacy", "Security", "Service Design", "Governance", "Other"]},
+    "evidenceRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidence_id", "locator", "locator_reliable"],
+      "properties": {"evidence_id": {"$ref": "#/$defs/str"}, "locator": {"$ref": "#/$defs/str"}, "locator_reliable": {"type": "boolean"}}
     },
-    "metadata": {
-      "type": "object",
+    "guidance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["text", "authority_class", "source_id", "source_locator", "source_verified", "applicability_basis"],
       "properties": {
-        "run_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "project_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "project_name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "assessment_time": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "skill_version": {
-          "type": "string",
-          "minLength": 1
-        },
-        "model_name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "model_version": {
-          "type": "string",
-          "minLength": 1
-        },
-        "execution_configuration": {
-          "type": "string",
-          "minLength": 1
-        },
-        "review_context": {
-          "type": "string",
-          "enum": [
-            "Self-assessment",
-            "Second-line review",
-            "Formal assurance support"
-          ]
-        },
-        "assessor": {
-          "type": "string",
-          "minLength": 1
-        },
-        "assessor_independent": {
-          "type": "string",
-          "enum": [
-            "Yes",
-            "No",
-            "Not supplied"
-          ]
-        },
-        "lifecycle_stage": {
-          "type": "string",
-          "minLength": 1
-        },
-        "purpose": {
-          "type": "string",
-          "minLength": 1
-        },
-        "users_and_impacts": {
-          "type": "string",
-          "minLength": 1
-        },
-        "jurisdiction": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence_boundary": {
-          "type": "string",
-          "minLength": 1
-        },
-        "handling_confirmation": {
-          "type": "string",
-          "minLength": 1
-        },
-        "output_location": {
-          "type": "string",
-          "minLength": 1
-        },
-        "pack_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "pack_version": {
-          "type": "string",
-          "minLength": 1
-        },
-        "pack_status": {
-          "type": "string",
-          "enum": [
-            "Draft",
-            "Approved"
-          ]
-        },
-        "baseline_label": {
-          "type": "string",
-          "enum": [
-            "Design test - unapproved baseline",
-            "Approved baseline - draft assessment"
-          ]
-        },
-        "design_test_authorisation": {
-          "type": "string",
-          "minLength": 1
-        },
-        "completion_status": {
-          "type": "string",
-          "enum": [
-            "Complete",
-            "Partial",
-            "Failed"
-          ]
+        "text": {"$ref": "#/$defs/str"},
+        "authority_class": {"$ref": "#/$defs/authorityClass"},
+        "source_id": {"$ref": "#/$defs/str"},
+        "source_locator": {"$ref": "#/$defs/str"},
+        "source_verified": {"type": "boolean"},
+        "applicability_basis": {"$ref": "#/$defs/str"}
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {"const": "2.0.0"},
+    "metadata": {
+      "type": "object", "additionalProperties": false,
+      "required": ["run_id", "project_id", "project_name", "assessment_time", "created_at", "skill_version", "model_name", "model_version", "execution_configuration", "review_context", "assessor", "assessor_independent", "lifecycle_stage", "lifecycle_stage_basis", "purpose", "jurisdiction", "evidence_boundary", "acknowledgement", "evidence_authorisation", "handling_confirmation", "output_location", "baseline_id", "baseline_version", "baseline_status", "baseline_limitation", "overlay_applied", "completion_status"],
+      "properties": {
+        "run_id": {"$ref": "#/$defs/str"},
+        "project_id": {"$ref": "#/$defs/str"},
+        "project_name": {"$ref": "#/$defs/str"},
+        "assessment_time": {"type": "string", "format": "date-time"},
+        "created_at": {"type": "string", "format": "date-time"},
+        "skill_version": {"$ref": "#/$defs/str"},
+        "model_name": {"$ref": "#/$defs/str"},
+        "model_version": {"$ref": "#/$defs/str"},
+        "execution_configuration": {"$ref": "#/$defs/str"},
+        "review_context": {"enum": ["Self-assessment", "Second-line review", "Formal assurance support"]},
+        "assessor": {"$ref": "#/$defs/str"},
+        "assessor_independent": {"enum": ["Yes", "No", "Not supplied"]},
+        "lifecycle_stage": {"$ref": "#/$defs/stage"},
+        "lifecycle_stage_basis": {"$ref": "#/$defs/str"},
+        "purpose": {"$ref": "#/$defs/str"},
+        "jurisdiction": {"$ref": "#/$defs/str"},
+        "evidence_boundary": {"$ref": "#/$defs/str"},
+        "acknowledgement": {"description": "Recorded once per run. Never contains an email address.", "enum": ["Acknowledged"]},
+        "evidence_authorisation": {"enum": ["Confirmed"]},
+        "handling_confirmation": {"$ref": "#/$defs/str"},
+        "output_location": {"$ref": "#/$defs/str"},
+        "baseline_id": {"$ref": "#/$defs/str"},
+        "baseline_version": {"$ref": "#/$defs/str"},
+        "baseline_status": {"enum": ["Draft - awaiting specialist review", "Reviewed", "Unavailable"]},
+        "baseline_limitation": {"$ref": "#/$defs/str"},
+        "overlay_applied": {"type": "boolean"},
+        "completion_status": {"enum": ["Complete", "Partial", "Failed"]}
+      }
+    },
+    "project_context": {
+      "description": "Extracted project facts with source and confidence. Shown to the user as a short summary, never as this raw structure.",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["field", "value", "basis", "source_locator", "confidence"],
+        "properties": {
+          "field": {"$ref": "#/$defs/str"},
+          "value": {"$ref": "#/$defs/str"},
+          "basis": {"enum": ["Explicit fact", "Inference", "Unknown"]},
+          "source_locator": {"$ref": "#/$defs/str"},
+          "confidence": {"enum": ["High", "Medium", "Low"]}
         }
-      },
-      "required": [
-        "run_id",
-        "project_id",
-        "project_name",
-        "assessment_time",
-        "created_at",
-        "skill_version",
-        "model_name",
-        "model_version",
-        "execution_configuration",
-        "review_context",
-        "assessor",
-        "assessor_independent",
-        "lifecycle_stage",
-        "purpose",
-        "users_and_impacts",
-        "jurisdiction",
-        "evidence_boundary",
-        "handling_confirmation",
-        "output_location",
-        "pack_id",
-        "pack_version",
-        "pack_status",
-        "baseline_label",
-        "design_test_authorisation",
-        "completion_status"
-      ],
-      "additionalProperties": false
+      }
     },
     "evidence_manifest": {
       "type": "array",
       "items": {
-        "type": "object",
+        "type": "object", "additionalProperties": false,
+        "required": ["evidence_id", "filename", "project_id", "version_or_date", "owner", "classification", "source_locator", "processing_result", "coverage", "limitations", "sha256"],
         "properties": {
-          "evidence_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "filename": {
-            "type": "string",
-            "minLength": 1
-          },
-          "project_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "version_or_date": {
-            "type": "string",
-            "minLength": 1
-          },
-          "owner": {
-            "type": "string",
-            "minLength": 1
-          },
-          "classification": {
-            "type": "string",
-            "minLength": 1
-          },
-          "source_locator": {
-            "type": "string",
-            "minLength": 1
-          },
-          "processing_result": {
-            "type": "string",
-            "enum": [
-              "Reviewed",
-              "Partly reviewed",
-              "Unreadable",
-              "Unsupported",
-              "Excluded"
-            ]
-          },
-          "coverage": {
-            "type": "string",
-            "minLength": 1
-          },
-          "limitations": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "sha256": {
+          "evidence_id": {"$ref": "#/$defs/str"},
+          "filename": {"$ref": "#/$defs/str"},
+          "project_id": {"$ref": "#/$defs/str"},
+          "version_or_date": {"$ref": "#/$defs/str"},
+          "owner": {"$ref": "#/$defs/str"},
+          "classification": {"$ref": "#/$defs/str"},
+          "source_locator": {"$ref": "#/$defs/str"},
+          "processing_result": {"enum": ["Reviewed", "Partly reviewed", "Unreadable", "Unsupported", "Excluded"]},
+          "coverage": {"$ref": "#/$defs/str"},
+          "limitations": {"$ref": "#/$defs/strs"},
+          "sha256": {"anyOf": [{"type": "string", "pattern": "^[a-f0-9]{64}$"}, {"type": "null"}]}
+        }
+      }
+    },
+    "theme_results": {
+      "description": "Exactly one entry per baseline theme, including themes with no evidence.",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["theme_id", "relevance", "relevance_reason", "relevance_basis", "evidence_status", "evidence_refs", "summary", "confidence", "limitations", "finding_ids"],
+        "properties": {
+          "theme_id": {"$ref": "#/$defs/str"},
+          "relevance": {"enum": ["Relevant", "Likely not relevant", "Uncertain"]},
+          "relevance_reason": {"$ref": "#/$defs/str"},
+          "relevance_basis": {"enum": ["Confirmed project facts", "Provisional"]},
+          "evidence_status": {"$ref": "#/$defs/evidenceStatus"},
+          "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}},
+          "summary": {"$ref": "#/$defs/str"},
+          "confidence": {"enum": ["High", "Medium", "Low"]},
+          "limitations": {"$ref": "#/$defs/strs"},
+          "finding_ids": {"$ref": "#/$defs/strs"}
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["finding_id", "theme_id", "finding_type", "evidence_status", "reviewed_and_observed", "could_not_confirm", "guidance", "supplied_requirement", "conclusion", "priority", "priority_basis", "priority_rationale", "evidence_refs", "gap_ids", "action_ids", "state", "closure_decision_id", "history"],
+        "allOf": [
+          {"if": {"properties": {"priority": {"const": "Not rated"}}, "required": ["priority"]}, "then": {"properties": {"priority_basis": {"const": "Not applicable"}}}},
+          {"if": {"properties": {"priority_basis": {"const": "Not applicable"}}, "required": ["priority_basis"]}, "then": {"properties": {"priority": {"const": "Not rated"}}}}
+        ],
+        "properties": {
+          "finding_id": {"$ref": "#/$defs/str"},
+          "theme_id": {"$ref": "#/$defs/str"},
+          "finding_type": {"enum": ["Positive coverage", "Evidence gap", "Observed weakness", "Supplied requirement not met"]},
+          "evidence_status": {"$ref": "#/$defs/evidenceStatus"},
+          "reviewed_and_observed": {"$ref": "#/$defs/str"},
+          "could_not_confirm": {"type": "string"},
+          "guidance": {"type": "array", "items": {"$ref": "#/$defs/guidance"}},
+          "supplied_requirement": {
             "anyOf": [
+              {"type": "null"},
               {
-                "type": "string",
-                "pattern": "^[a-f0-9]{64}$"
-              },
-              {
-                "type": "null"
+                "type": "object", "additionalProperties": false,
+                "required": ["requirement_id", "source", "applies_to_project", "not_met_evidence_ids"],
+                "properties": {
+                  "requirement_id": {"$ref": "#/$defs/str"},
+                  "source": {"$ref": "#/$defs/str"},
+                  "applies_to_project": {"enum": ["Yes", "No", "Unclear"]},
+                  "not_met_evidence_ids": {"$ref": "#/$defs/strs"}
+                }
               }
             ]
-          }
-        },
-        "required": [
-          "evidence_id",
-          "filename",
-          "project_id",
-          "version_or_date",
-          "owner",
-          "classification",
-          "source_locator",
-          "processing_result",
-          "coverage",
-          "limitations",
-          "sha256"
-        ],
-        "additionalProperties": false
-      }
-    },
-    "control_results": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "control_id": {
-            "type": "string",
-            "minLength": 1
           },
-          "applicability": {
-            "type": "string",
-            "enum": [
-              "Applicable",
-              "Not applicable",
-              "Pending review"
-            ]
-          },
-          "applicability_reason": {
-            "type": "string",
-            "minLength": 1
-          },
-          "applicability_decision_id": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "evidence_status": {
-            "type": "string",
-            "enum": [
-              "Supported",
-              "Partly supported",
-              "Not evidenced",
-              "Conflicting evidence",
-              "Not assessed"
-            ]
-          },
-          "evidence_refs": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "evidence_id": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "locator": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "locator_reliable": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "evidence_id",
-                "locator",
-                "locator_reliable"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "source_facts": {
-            "type": "string",
-            "minLength": 1
-          },
-          "interpretation": {
-            "type": "string",
-            "minLength": 1
-          },
-          "finding": {
-            "type": "string",
-            "minLength": 1
-          },
-          "rationale": {
-            "type": "string",
-            "minLength": 1
-          },
-          "limitations": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "severity": {
-            "type": "string",
-            "enum": [
-              "Critical",
-              "High",
-              "Medium",
-              "Low",
-              "Unassigned",
-              "None"
-            ]
-          },
-          "rule_id": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "hard_gate": {
-            "type": "string",
-            "enum": [
-              "Triggered",
-              "Not triggered",
-              "Not applicable",
-              "Unassigned"
-            ]
-          }
-        },
-        "required": [
-          "control_id",
-          "applicability",
-          "applicability_reason",
-          "applicability_decision_id",
-          "evidence_status",
-          "evidence_refs",
-          "source_facts",
-          "interpretation",
-          "finding",
-          "rationale",
-          "limitations",
-          "severity",
-          "rule_id",
-          "hard_gate"
-        ],
-        "additionalProperties": false
-      }
-    },
-    "concerns": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "concern_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "control_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "rule_id": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "severity": {
-            "type": "string",
-            "enum": [
-              "Critical",
-              "High",
-              "Medium",
-              "Low",
-              "Unassigned"
-            ]
-          },
-          "hard_gate": {
-            "type": "string",
-            "enum": [
-              "Triggered",
-              "Not triggered",
-              "Not applicable",
-              "Unassigned"
-            ]
-          },
-          "finding": {
-            "type": "string",
-            "minLength": 1
-          },
-          "rationale": {
-            "type": "string",
-            "minLength": 1
-          },
-          "evidence_refs": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "evidence_id": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "locator": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "locator_reliable": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "evidence_id",
-                "locator",
-                "locator_reliable"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "evidence_gap": {
-            "type": "string",
-            "minLength": 1
-          },
-          "state": {
-            "type": "string",
-            "enum": [
-              "Open",
-              "Mitigation Planned",
-              "In Progress",
-              "Awaiting Evidence",
-              "Verification",
-              "Closed",
-              "Regression"
-            ]
-          },
-          "action": {
-            "type": "string",
-            "minLength": 1
-          },
-          "proposed_owner": {
-            "type": "string",
-            "minLength": 1
-          },
-          "due_date": {
-            "type": "string",
-            "minLength": 1
-          },
-          "closure_evidence_required": {
-            "type": "string",
-            "minLength": 1
-          },
-          "closure_evidence_ids": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "closure_decision_id": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
+          "conclusion": {"$ref": "#/$defs/str"},
+          "priority": {"enum": ["Critical", "High", "Medium", "Low", "Not rated"]},
+          "priority_basis": {"enum": ["Evidence of an immediate serious issue", "Applicable supplied rule requires this rating", "Contextual judgement", "Not applicable"]},
+          "priority_rationale": {"$ref": "#/$defs/str"},
+          "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}},
+          "gap_ids": {"$ref": "#/$defs/strs"},
+          "action_ids": {"$ref": "#/$defs/strs"},
+          "state": {"enum": ["Open", "Carried forward", "Updated", "Closed"]},
+          "closure_decision_id": {"$ref": "#/$defs/idOrNull"},
           "history": {
             "type": "array",
             "items": {
-              "type": "object",
+              "type": "object", "additionalProperties": false,
+              "required": ["from_state", "to_state", "timestamp", "actor_type", "actor", "reason", "evidence_ids", "decision_id"],
               "properties": {
-                "from_state": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "to_state": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "timestamp": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "actor_type": {
-                  "type": "string",
-                  "enum": [
-                    "Model proposal",
-                    "Human decision"
-                  ]
-                },
-                "actor": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "reason": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "evidence_ids": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "decision_id": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                }
-              },
-              "required": [
-                "from_state",
-                "to_state",
-                "timestamp",
-                "actor_type",
-                "actor",
-                "reason",
-                "evidence_ids",
-                "decision_id"
-              ],
-              "additionalProperties": false
+                "from_state": {"$ref": "#/$defs/str"},
+                "to_state": {"$ref": "#/$defs/str"},
+                "timestamp": {"type": "string", "format": "date-time"},
+                "actor_type": {"enum": ["Model proposal", "Human decision"]},
+                "actor": {"$ref": "#/$defs/str"},
+                "reason": {"$ref": "#/$defs/str"},
+                "evidence_ids": {"type": "array", "items": {"type": "string"}},
+                "decision_id": {"$ref": "#/$defs/idOrNull"}
+              }
             }
           }
-        },
-        "required": [
-          "concern_id",
-          "control_id",
-          "rule_id",
-          "severity",
-          "hard_gate",
-          "finding",
-          "rationale",
-          "evidence_refs",
-          "evidence_gap",
-          "state",
-          "action",
-          "proposed_owner",
-          "due_date",
-          "closure_evidence_required",
-          "closure_evidence_ids",
-          "closure_decision_id",
-          "history"
-        ],
-        "additionalProperties": false
+        }
+      }
+    },
+    "evidence_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["gap_ref", "theme_id", "finding_id", "description", "minimum_useful_evidence", "should_demonstrate", "needed_when", "needed_when_reason", "submission_instruction", "example", "rank", "expected_confidence_gain", "status"],
+        "properties": {
+          "gap_ref": {"type": "string", "pattern": "^EG-[0-9]{3}$"},
+          "theme_id": {"$ref": "#/$defs/str"},
+          "finding_id": {"$ref": "#/$defs/str"},
+          "description": {"$ref": "#/$defs/str"},
+          "minimum_useful_evidence": {"$ref": "#/$defs/str"},
+          "should_demonstrate": {"$ref": "#/$defs/str"},
+          "needed_when": {"enum": ["Recommended now", "Before pilot", "Before deployment", "During operation", "Not yet expected"]},
+          "needed_when_reason": {"$ref": "#/$defs/str"},
+          "submission_instruction": {"$ref": "#/$defs/str"},
+          "example": {
+            "description": "Contextual illustration, never a mandatory checklist item.",
+            "anyOf": [
+              {"type": "null"},
+              {"type": "object", "additionalProperties": false, "required": ["text", "demonstrates", "specialist_reviewed"], "properties": {"text": {"$ref": "#/$defs/str"}, "demonstrates": {"$ref": "#/$defs/str"}, "specialist_reviewed": {"const": false}}}
+            ]
+          },
+          "rank": {"type": ["integer", "null"], "minimum": 1},
+          "expected_confidence_gain": {"enum": ["High", "Medium", "Low"]},
+          "status": {"enum": ["Open", "I don't know", "Not available yet", "Provided"]}
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["action_id", "finding_ids", "text", "timing", "timing_reason", "recommendation_strength", "strength_source_id", "strength_applicability_basis", "suggested_function", "owner_status", "owner_name", "priority_action_rank"],
+        "properties": {
+          "action_id": {"$ref": "#/$defs/str"},
+          "finding_ids": {"$ref": "#/$defs/strs"},
+          "text": {"$ref": "#/$defs/str"},
+          "timing": {"$ref": "#/$defs/timing"},
+          "timing_reason": {"$ref": "#/$defs/str"},
+          "recommendation_strength": {"enum": ["Required by supplied policy", "Potential legal/regulatory consideration", "Recommended good practice", "Optional enhancement"]},
+          "strength_source_id": {"$ref": "#/$defs/str"},
+          "strength_applicability_basis": {"$ref": "#/$defs/str"},
+          "suggested_function": {"$ref": "#/$defs/func"},
+          "owner_status": {"enum": ["To be confirmed", "Confirmed by user"]},
+          "owner_name": {"type": ["string", "null"]},
+          "priority_action_rank": {"type": ["integer", "null"], "minimum": 1, "maximum": 5}
+        }
+      }
+    },
+    "ethical_escalations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["escalation_id", "finding_id", "evidenced_impact", "exposure", "recommended_route"],
+        "properties": {
+          "escalation_id": {"$ref": "#/$defs/str"},
+          "finding_id": {"$ref": "#/$defs/str"},
+          "evidenced_impact": {"$ref": "#/$defs/str"},
+          "exposure": {"$ref": "#/$defs/str"},
+          "recommended_route": {"$ref": "#/$defs/str"}
+        }
+      }
+    },
+    "overlay": {
+      "description": "Null unless the user supplied a client framework. Shape is defined by client-overlay.schema.json; this is the normalised snapshot actually used.",
+      "anyOf": [{"type": "null"}, {"type": "object"}]
+    },
+    "gate_evaluations": {
+      "description": "Only for gates defined by a supplied overlay or applicable authoritative source. Always empty for a baseline-only run.",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["gate_id", "criteria_source", "decision_owner_stated", "lifecycle_point", "outcome", "evidence_ids", "limits"],
+        "properties": {
+          "gate_id": {"$ref": "#/$defs/str"},
+          "criteria_source": {"$ref": "#/$defs/str"},
+          "decision_owner_stated": {"$ref": "#/$defs/str"},
+          "lifecycle_point": {"$ref": "#/$defs/str"},
+          "outcome": {"enum": ["Evidence meets stated criteria", "Evidence does not meet stated criteria", "Not assessable"]},
+          "evidence_ids": {"$ref": "#/$defs/strs"},
+          "limits": {"$ref": "#/$defs/str"}
+        }
       }
     },
     "decisions": {
       "type": "array",
       "items": {
-        "type": "object",
+        "type": "object", "additionalProperties": false,
+        "required": ["decision_id", "kind", "actor_type", "decision_maker", "authority_as_supplied", "timestamp", "rationale", "theme_ids", "finding_ids", "evidence_ids"],
         "properties": {
-          "decision_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "kind": {
-            "type": "string",
-            "enum": [
-              "Applicability exception",
-              "Policy interpretation",
-              "Risk acceptance",
-              "Closure",
-              "Hard-gate review",
-              "Other"
-            ]
-          },
-          "actor_type": {
-            "type": "string",
-            "enum": [
-              "Model proposal",
-              "Human decision"
-            ]
-          },
-          "decision_maker": {
-            "type": "string",
-            "minLength": 1
-          },
-          "authority_as_supplied": {
-            "type": "string",
-            "minLength": 1
-          },
-          "timestamp": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "rationale": {
-            "type": "string",
-            "minLength": 1
-          },
-          "control_ids": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "concern_ids": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "evidence_ids": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          }
-        },
-        "required": [
-          "decision_id",
-          "kind",
-          "actor_type",
-          "decision_maker",
-          "authority_as_supplied",
-          "timestamp",
-          "rationale",
-          "control_ids",
-          "concern_ids",
-          "evidence_ids"
-        ],
-        "additionalProperties": false
+          "decision_id": {"$ref": "#/$defs/str"},
+          "kind": {"enum": ["Formal exception", "Waiver", "Policy interpretation", "Risk acceptance", "Closure", "Gate decision", "Owner confirmation", "Other"]},
+          "actor_type": {"enum": ["Model proposal", "Human decision"]},
+          "decision_maker": {"$ref": "#/$defs/str"},
+          "authority_as_supplied": {"$ref": "#/$defs/str"},
+          "timestamp": {"type": "string", "format": "date-time"},
+          "rationale": {"$ref": "#/$defs/str"},
+          "theme_ids": {"$ref": "#/$defs/strs"},
+          "finding_ids": {"$ref": "#/$defs/strs"},
+          "evidence_ids": {"$ref": "#/$defs/strs"}
+        }
       }
     },
     "open_questions": {
       "type": "array",
       "items": {
-        "type": "object",
+        "type": "object", "additionalProperties": false,
+        "required": ["question_id", "question", "why_it_matters", "affected_areas", "blocking", "blocking_rationale", "not_known_yet_ok", "state", "answer", "confidence_effect"],
         "properties": {
-          "question_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "step": {
-            "type": "string",
-            "minLength": 1
-          },
-          "issue": {
-            "type": "string",
-            "minLength": 1
-          },
-          "affected_control_ids": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "material_effect": {
-            "type": "string",
-            "minLength": 1
-          },
-          "blocking": {
-            "type": "boolean"
-          },
-          "required_answer": {
-            "type": "string",
-            "minLength": 1
-          },
-          "respondent": {
-            "type": "string",
-            "minLength": 1
-          },
-          "state": {
-            "type": "string",
-            "enum": [
-              "Open",
-              "Resolved"
-            ]
-          },
-          "answer": {
-            "type": "string",
-            "minLength": 1
-          },
-          "decision_id": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "question_id",
-          "step",
-          "issue",
-          "affected_control_ids",
-          "material_effect",
-          "blocking",
-          "required_answer",
-          "respondent",
-          "state",
-          "answer",
-          "decision_id"
-        ],
-        "additionalProperties": false
+          "question_id": {"$ref": "#/$defs/str"},
+          "question": {"$ref": "#/$defs/str"},
+          "why_it_matters": {"$ref": "#/$defs/str"},
+          "affected_areas": {"$ref": "#/$defs/strs"},
+          "blocking": {"type": "boolean"},
+          "blocking_rationale": {"$ref": "#/$defs/str"},
+          "not_known_yet_ok": {"type": "boolean"},
+          "state": {"enum": ["Open", "Answered", "Not known yet", "Not available yet", "Declined"]},
+          "answer": {"type": "string"},
+          "confidence_effect": {"type": "string"}
+        }
       }
     },
     "assumptions_and_gaps": {
       "type": "array",
       "items": {
-        "type": "object",
+        "type": "object", "additionalProperties": false,
+        "required": ["gap_id", "type", "description", "user_statement", "handling", "affected_theme_ids"],
         "properties": {
-          "gap_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "Gap",
-              "Assumption"
-            ]
-          },
-          "description": {
-            "type": "string",
-            "minLength": 1
-          },
-          "user_statement": {
-            "type": "string",
-            "minLength": 1
-          },
-          "handling": {
-            "type": "string",
-            "minLength": 1
-          },
-          "affected_control_ids": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
+          "gap_id": {"$ref": "#/$defs/str"},
+          "type": {"enum": ["Gap", "Assumption"]},
+          "description": {"$ref": "#/$defs/str"},
+          "user_statement": {"$ref": "#/$defs/str"},
+          "handling": {"$ref": "#/$defs/str"},
+          "affected_theme_ids": {"$ref": "#/$defs/strs"}
+        }
+      }
+    },
+    "reassessment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "previous_run_id", "compatibility", "targeted_gap_refs", "new_evidence_ids", "changes", "carried_forward_finding_ids", "expanded_theme_ids", "limitations"],
+      "properties": {
+        "mode": {"enum": ["Standalone", "Targeted reassessment", "Incompatible previous package"]},
+        "previous_run_id": {"$ref": "#/$defs/idOrNull"},
+        "compatibility": {"$ref": "#/$defs/str"},
+        "targeted_gap_refs": {"$ref": "#/$defs/strs"},
+        "new_evidence_ids": {"$ref": "#/$defs/strs"},
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["finding_id", "previous_evidence_status", "updated_evidence_status", "previous_conclusion", "updated_conclusion", "evidence_ids", "reason_for_change"],
+            "properties": {
+              "finding_id": {"$ref": "#/$defs/str"},
+              "previous_evidence_status": {"$ref": "#/$defs/str"},
+              "updated_evidence_status": {"$ref": "#/$defs/str"},
+              "previous_conclusion": {"$ref": "#/$defs/str"},
+              "updated_conclusion": {"$ref": "#/$defs/str"},
+              "evidence_ids": {"$ref": "#/$defs/strs"},
+              "reason_for_change": {"$ref": "#/$defs/str"}
             }
           }
         },
-        "required": [
-          "gap_id",
-          "type",
-          "description",
-          "user_statement",
-          "handling",
-          "affected_control_ids"
-        ],
-        "additionalProperties": false
+        "carried_forward_finding_ids": {"$ref": "#/$defs/strs"},
+        "expanded_theme_ids": {"$ref": "#/$defs/strs"},
+        "limitations": {"$ref": "#/$defs/strs"}
       }
     },
-    "comparison": {
-      "type": "object",
-      "properties": {
-        "mode": {
-          "type": "string",
-          "enum": [
-            "Standalone",
-            "Compared",
-            "Limited",
-            "Failed"
-          ]
-        },
-        "previous_run_id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "compatibility": {
-          "type": "string",
-          "minLength": 1
-        },
-        "differences": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "uncertain_matches": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "limitations": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        }
-      },
-      "required": [
-        "mode",
-        "previous_run_id",
-        "compatibility",
-        "differences",
-        "uncertain_matches",
-        "limitations"
-      ],
-      "additionalProperties": false
-    },
-    "limitations": {
+    "glossary": {
       "type": "array",
       "items": {
-        "type": "string",
-        "minLength": 1
+        "type": "object", "additionalProperties": false,
+        "required": ["term", "explanation"],
+        "properties": {"term": {"$ref": "#/$defs/str"}, "explanation": {"$ref": "#/$defs/str"}}
       }
     },
+    "limitations": {"$ref": "#/$defs/strs"},
     "summary": {
-      "type": "object",
+      "type": "object", "additionalProperties": false,
+      "required": ["headline", "evidence_reviewed", "positive_coverage", "material_concern_finding_ids", "evidence_gap_refs", "priority_action_ids", "decisions_required"],
       "properties": {
-        "conclusion": {
-          "type": "string",
-          "minLength": 1
-        },
-        "strengths": {
+        "headline": {"$ref": "#/$defs/str"},
+        "evidence_reviewed": {"$ref": "#/$defs/str"},
+        "positive_coverage": {"$ref": "#/$defs/strs"},
+        "material_concern_finding_ids": {"$ref": "#/$defs/strs"},
+        "evidence_gap_refs": {"$ref": "#/$defs/strs"},
+        "priority_action_ids": {"type": "array", "maxItems": 5, "items": {"type": "string", "minLength": 1}},
+        "decisions_required": {"$ref": "#/$defs/strs"}
+      }
+    },
+    "audit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["validation_performed_by", "validation_checks", "baseline_source_status", "legacy_package_note"],
+      "properties": {
+        "validation_performed_by": {"const": "Model re-reading the record; not executable validation"},
+        "validation_checks": {
           "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
+          "items": {"type": "object", "additionalProperties": false, "required": ["check", "result"], "properties": {"check": {"$ref": "#/$defs/str"}, "result": {"enum": ["Pass", "Fail", "Not run"]}}}
         },
-        "decisions_required": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "next_steps": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        }
-      },
-      "required": [
-        "conclusion",
-        "strengths",
-        "decisions_required",
-        "next_steps"
-      ],
-      "additionalProperties": false
+        "baseline_source_status": {"$ref": "#/$defs/str"},
+        "legacy_package_note": {"type": "string"}
+      }
     }
-  },
-  "required": [
-    "schema_version",
-    "metadata",
-    "evidence_manifest",
-    "control_results",
-    "concerns",
-    "decisions",
-    "open_questions",
-    "assumptions_and_gaps",
-    "comparison",
-    "limitations",
-    "summary"
-  ],
-  "additionalProperties": false,
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Responsible AI assessment 1.0.0"
+  }
 }
